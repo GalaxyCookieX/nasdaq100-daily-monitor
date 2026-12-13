@@ -1,0 +1,17 @@
+[Unit]
+Description=Nasdaq-100 Daily Drawdown Monitor and Feishu Notifier
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ndxmonitor
+Group=ndxmonitor
+WorkingDirectory=/opt/nasdaq100-daily-monitor
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/nasdaq100-daily-monitor/.env
+ExecStart=/usr/local/bin/node /opt/nasdaq100-daily-monitor/src/cli.mjs --run-once
+TimeoutStartSec=120
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nasdaq100-daily-monitor

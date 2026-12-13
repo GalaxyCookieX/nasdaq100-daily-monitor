@@ -1,0 +1,23 @@
+{
+  "name": "nasdaq100-daily-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Deterministic daily Nasdaq-100 (NDX) drawdown monitor and Feishu notifier for domestic QDII fund trading days",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "undici": "^7.0.0"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "run": "node src/cli.mjs --run-once",
+    "daemon": "node src/cli.mjs --daemon",
+    "dry-run": "node src/cli.mjs --dry-run",
+    "force": "node src/cli.mjs --force",
+    "test:feishu": "node src/cli.mjs --test-feishu",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,33 @@
+# 纳斯达克 100 每日 8:20 飞书监控服务
+# 适配群晖 / 飞牛 NAS / Portainer GUI：直接编辑下方 environment，无需额外配置 .env 文件。
+
+services:
+  nasdaq100-monitor:
+    build: .
+    container_name: nasdaq100-daily-monitor
+    restart: unless-stopped
+    environment:
+      # 时区固定为北京时间
+      TZ: "Asia/Shanghai"
+      # 飞书自定义机器人 Webhook 地址（必填）
+      FEISHU_WEBHOOK_URL: "${FEISHU_WEBHOOK_URL:-https://open.feishu.cn/open-apis/bot/v2/hook/your-token}"
+      # 飞书机器人签名密钥（未开启加签请留空 ""）
+      FEISHU_SECRET: "${FEISHU_SECRET:-}"
+      # 每日定时触发时刻（北京时间 24 小时制）
+      SCHEDULE_HOUR: "8"
+      SCHEDULE_MINUTE: "20"
+      # 请求 Nasdaq 官网的可选代理（如 http://192.168.1.2:7890）；留空则直连
+      MARKET_PROXY_URL: ""
+      # 强制直连列表（飞书及国内备用源腾讯财经/东方财富默认直连，不走代理）
+      NO_PROXY: "open.feishu.cn,feishu.cn,gtimg.cn,eastmoney.com,localhost,127.0.0.1"
+      # 双源全部请求失败时是否推送飞书异常告警卡片
+      ALERT_ON_FAILURE: "true"
+      # 卡片涨跌配色：cn（红涨绿跌）或 us（绿涨红跌）
+      COLOR_SCHEME: "cn"
+      # 额外手工指定国内非交易日（逗号分隔 YYYY-MM-DD）
+      CN_EXTRA_HOLIDAYS: ""
+      # 单次接口超时毫秒数
+      NAS_TIMEOUT_MS: "15000"
+    volumes:
+      # 持久化防重状态 state.json 与节假日缓存
+      - ./data:/app/data
